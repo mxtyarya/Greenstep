@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greenstep | Ecological Planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div class="nav-logo">🌿 Greenstep</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">The Gap</a></li>
+        <li><a href="#causes">Impact Zones</a></li>
+        <li><a href="#solutions">Action Plan</a></li>
+        <li><a href="#media">Data</a></li>
+        <li><a href="#quiz">Eco-Check</a></li>
+        <li><a href="#project">Project</a></li>
+      </ul>
+      <div class="nav-toggle" id="navToggle">☰</div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="hero-leaves">
+        <span class="leaf leaf-1">🍃</span>
+        <span class="leaf leaf-2">🌿</span>
+        <span class="leaf leaf-3">🍂</span>
+        <span class="leaf leaf-4">🌱</span>
+        <span class="leaf leaf-5">🍃</span>
+        <span class="leaf leaf-6">🌾</span>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Your Digital Ecological Planner</p>
+        <h1 class="hero-title">
+          Plan Your<br />
+          <em>Impact.</em><br />
+          Leave No Trace.
+        </h1>
+        <p class="hero-sub">
+          Bridge the gap between good intentions and real-world conservation.
+          Track your habits, plan eco-conscious routes, and protect Philippine
+          biodiversity one step at a time.
+        </p>
+        <div class="hero-cta">
+          <a href="#solutions" class="btn btn-primary">Start Planning</a>
+          <a href="#causes" class="btn btn-outline">View Local Threats</a>
+        </div>
+      </div>
+      <div class="hero-scroll">↓ scroll</div>
+    </section>
+
+    <div class="facts-strip">
+      <div class="fact-item">
+        <span class="fact-num">52K+</span
+        ><span class="fact-label">Species to Protect</span>
+      </div>
+      <div class="fact-divider">✦</div>
+      <div class="fact-item">
+        <span class="fact-num">60%</span
+        ><span class="fact-label">Unique to the PH</span>
+      </div>
+      <div class="fact-divider">✦</div>
+      <div class="fact-item">
+        <span class="fact-num">1</span
+        ><span class="fact-label">Daily Habit Can Help</span>
+      </div>
+      <div class="fact-divider">✦</div>
+      <div class="fact-item">
+        <span class="fact-num">0</span
+        ><span class="fact-label">Time to Waste</span>
+      </div>
+    </div>
+
+    <section class="section section-about" id="about">
+      <div class="section-deco deco-left">🌳</div>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">The Core Philosophy</p>
+          <h2 class="section-title">The Intention-<br /><em>Action Gap</em></h2>
+        </div>
+        <div class="about-intro">
+          <p>
+            Most people care about the environment, yet our daily routines—the
+            plastic we consume, the transportation we use, and the unregulated
+            tourism we participate in—continue to drive massive biodiversity
+            loss across the Philippine archipelago. <b>Greenstep</b> is built to
+            bridge that gap, turning passive awareness into active, measurable
+            ecological planning.
+          </p>
+        </div>
+        <div class="three-levels">
+          <div class="level-card level-genetic">
+            <div class="level-icon">📅</div>
+            <h3>Daily Habit Tracking</h3>
+            <p>
+              Plan and log your daily eco-conscious choices. Small actions, like
+              refusing single-use plastics, reduce the urban demand that chokes
+              local ecosystems.
+            </p>
+          </div>
+          <div class="level-card level-species">
+            <div class="level-icon">🗺️</div>
+            <h3>Eco-Navigation</h3>
+            <p>
+              Traveling? Use the planner to identify biodiversity hotspots and
+              route your trips to support eco-certified local businesses instead
+              of destructive tourism.
+            </p>
+          </div>
+          <div class="level-card level-ecosystem">
+            <div class="level-icon">🤝</div>
+            <h3>Community Action</h3>
+            <p>
+              Schedule your participation in local conservation events. Join
+              coastal cleanups in Manila Bay or tree-planting drives protecting
+              the Sierra Madre.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-map" id="hotspot-map">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Interactive Map</p>
+          <h2 class="section-title">Ecological<br /><em>Hotspots</em></h2>
+          <p class="map-desc">
+            Click the pins to explore the critical areas facing rapid
+            environmental decline due to anthropogenic pressures.
+          </p>
+        </div>
+
+        <div class="map-container">
+          <div id="interactive-map"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-causes" id="causes">
+      <div class="container">
+        <div class="section-header light">
+          <p class="section-tag">Where Your Actions Matter</p>
+          <h2 class="section-title">
+            Critical Local<br /><em>Impact Zones</em>
+          </h2>
+        </div>
+        <div class="causes-grid">
+          <div class="cause-card">
+            <div class="cause-number">01</div>
+            <div class="cause-icon">🌊</div>
+            <h3>Verde Island Passage</h3>
+            <p>
+              The global center of marine biodiversity.
+              <b>The Threat:</b> Devastated by the recent MT Princess Empress
+              oil spill and constant industrial shipping, which suffocates coral
+              reefs and endangers sea turtles.
+            </p>
+            <div class="cause-tag">Marine Corridor</div>
+          </div>
+          <div class="cause-card">
+            <div class="cause-number">02</div>
+            <div class="cause-icon">🦅</div>
+            <h3>Sierra Madre Range</h3>
+            <p>
+              The longest mountain range in the Philippines.
+              <b>The Threat:</b> Rampant deforestation and infrastructure
+              projects are destroying the massive forest territories required by
+              the Philippine Eagle.
+            </p>
+            <div class="cause-tag">Forest Canopy</div>
+          </div>
+          <div class="cause-card">
+            <div class="cause-number">03</div>
+            <div class="cause-icon">🦆</div>
+            <h3>LPPCHEA Wetlands</h3>
+            <p>
+              A vital sanctuary right in Metro Manila. <b>The Threat:</b> Rapid
+              urban sprawl, solid waste pollution, and massive land reclamation
+              projects in Manila Bay constantly threaten this migratory bird
+              haven.
+            </p>
+            <div class="cause-tag">Urban Wetland</div>
+          </div>
+          <div class="cause-card">
+            <div class="cause-number">04</div>
+            <div class="cause-icon">🦈</div>
+            <h3>Local Reef Systems</h3>
+            <p>
+              The foundation of our coastal economy.
+              <b>The Threat:</b> Unregulated fishing, plastic pollution, and
+              rising ocean temperatures are causing severe bleaching and
+              population collapse.
+            </p>
+            <div class="cause-tag">Coastal Reefs</div>
+          </div>
+        </div>
+      </div>
+      <div class="causes-bg-text">ZONES</div>
+    </section>
+
+    <section class="section section-solutions" id="solutions">
+      <div class="section-deco deco-right">🌺</div>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Your Planner</p>
+          <h2 class="section-title">Steps to<br /><em>Take Today</em></h2>
+        </div>
+        <div class="solutions-list">
+          <div class="solution-row">
+            <div class="solution-visual">✅</div>
+            <div class="solution-body">
+              <h3>Audit Your Footprint</h3>
+              <p>
+                Use the planner to assess your weekly plastic use, energy
+                consumption, and dietary choices. The first step to reducing
+                your impact is measuring it.
+              </p>
+            </div>
+            <div class="solution-impact">Phase 1</div>
+          </div>
+          <div class="solution-row">
+            <div class="solution-visual">🚶</div>
+            <div class="solution-body">
+              <h3>Adopt "Leave No Trace" Routes</h3>
+              <p>
+                When exploring local environments, stick to marked trails, avoid
+                disturbing wildlife habitats, and always pack out what you pack
+                in.
+              </p>
+            </div>
+            <div class="solution-impact">Phase 2</div>
+          </div>
+          <div class="solution-row">
+            <div class="solution-visual">🛒</div>
+            <div class="solution-body">
+              <h3>Support Sustainable Local Trade</h3>
+              <p>
+                Shift your purchasing power. Buy from local farmers utilizing
+                sustainable agriculture, and actively avoid products linked to
+                illegal wildlife trade or deforestation.
+              </p>
+            </div>
+            <div class="solution-impact impact-critical">Critical</div>
+          </div>
+          <div class="solution-row">
+            <div class="solution-visual">📢</div>
+            <div class="solution-body">
+              <h3>Advocate and Report</h3>
+              <p>
+                Become a citizen scientist. Use digital tools to report
+                environmental hazards like illegal dumping or distressed
+                wildlife to local authorities (DENR).
+              </p>
+            </div>
+            <div class="solution-impact">Phase 3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tips-banner">
+      <p class="tips-heading">Quick Add to Your Planner</p>
+      <div class="tips-row">
+        <span class="tip">➕ Bring a reusable tumbler</span>
+        <span class="tip">➕ Skip the plastic utensils</span>
+        <span class="tip">➕ Unplug unused appliances</span>
+        <span class="tip">➕ Choose local, seasonal food</span>
+        <span class="tip">➕ Share an eco-fact today</span>
+      </div>
+    </div>
+
+    <section class="section section-media" id="media">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">The Science Behind the Plan</p>
+          <h2 class="section-title">Why We<br /><em>Plan</em></h2>
+        </div>
+        <div class="infographics-grid">
+          <div class="info-card info-card-wide">
+            <h3 class="info-card-title">Endemic Species Threat Levels</h3>
+            <p class="info-card-sub">
+              Percentage of assessed native Philippine species currently facing
+              extinction risks.
+            </p>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">Amphibians</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="--w: 48%">48%</div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Mammals</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="--w: 32%">32%</div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Birds</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="--w: 18%">18%</div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Reptiles</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="--w: 24%">24%</div>
+                </div>
+              </div>
+            </div>
+            <p class="bar-footnote">
+              Data illustration based on regional IUCN assessments
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="info-card-title">Primary Local Threats</h3>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 120 120">
+                <circle class="donut-bg" cx="60" cy="60" r="45" />
+                <circle
+                  class="donut-arc arc1"
+                  cx="60"
+                  cy="60"
+                  r="45"
+                  stroke-dasharray="149.23 282.74"
+                  stroke-dashoffset="0"
+                />
+                <circle
+                  class="donut-arc arc2"
+                  cx="60"
+                  cy="60"
+                  r="45"
+                  stroke-dasharray="67.86 282.74"
+                  stroke-dashoffset="-149.23"
+                />
+                <circle
+                  class="donut-arc arc3"
+                  cx="60"
+                  cy="60"
+                  r="45"
+                  stroke-dasharray="56.55 282.74"
+                  stroke-dashoffset="-217.09"
+                />
+                <text x="60" y="56" class="donut-label">Threat</text>
+                <text x="60" y="68" class="donut-label">Profile</text>
+              </svg>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-row">
+                <span class="legend-dot d1"></span> Habitat Loss & Infra (53%)
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot d2"></span> Poaching/Overfishing (24%)
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot d3"></span> Climate & Pollution (20%)
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3 class="info-card-title">Priority Planning Zones</h3>
+            <p class="info-card-sub">
+              Fragile ecosystems that require immediate community action:
+            </p>
+            <ul class="hotspot-list">
+              <li>🦅 Sierra Madre Mountain Range</li>
+              <li>🐢 Verde Island Passage (VIP)</li>
+              <li>🦆 LPPCHEA Urban Wetlands</li>
+              <li>🦈 Tubbataha Reefs Natural Park</li>
+              <li>🌿 Palawan Biosphere Reserve</li>
+              <li>🏔️ Mount Apo Natural Park</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-quiz" id="quiz">
+      <div class="container">
+        <div class="section-header light">
+          <p class="section-tag">Test Your Readiness</p>
+          <h2 class="section-title">Eco-Action<br /><em>Check</em></h2>
+        </div>
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+          <p class="quiz-counter" id="quizCounter">Question 1 of 4</p>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button
+            class="btn btn-primary quiz-next"
+            id="quizNext"
+            style="display: none"
+          >
+            Next Question →
+          </button>
+          <div class="quiz-result" id="quizResult" style="display: none"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-project" id="project">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">About This Work</p>
+          <h2 class="section-title">The<br /><em>Project</em></h2>
+        </div>
+        <div class="project-card">
+          <div class="project-badge">Environmental Science Concept</div>
+          <p>
+            This project introduces <b>Greenstep</b>, a conceptual Ecological
+            Planner designed to address the intention-action gap in Philippine
+            biodiversity conservation.
+          </p>
+          <p>
+            While many are aware of the environmental crisis—from deforestation
+            in the Sierra Madre to industrial pollution in the Verde Island
+            Passage—few know how to structure their daily lives to mitigate
+            their impact. This platform demonstrates how information technology
+            can be utilized to gamify habit tracking, promote eco-conscious
+            navigation, and encourage community action.
+          </p>
+          <p>
+            By blending web development with ecological science, we aim to
+            provide an accessible tool that empowers users to take measurable
+            steps toward protecting our local ecosystems.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML5 / CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Behavioral Design</span>
+            <span class="tech-tag">Philippine Ecology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-logo">🌿 Greenstep</div>
+        <p class="footer-tagline">
+          "Bridging the gap between intention and action."
+        </p>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">The Gap</a>
+          <a href="#causes">Impact Zones</a>
+          <a href="#solutions">Action Plan</a>
+          <a href="#quiz">Eco-Check</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 Greenstep · Protecting Philippine Biodiversity
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Sticky nav & Mobile nav toggle
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("nav")
+          .classList.toggle("scrolled", window.scrollY > 60);
+      });
+      document.getElementById("navToggle").addEventListener("click", () => {
+        document.querySelector(".nav-links").classList.toggle("open");
+      });
+      const map = L.map("interactive-map", {
+        scrollWheelZoom: false,
+      }).setView([14.5, 121.5], 6);
+
+      // Add the base map tiles (OpenStreetMap)
+      // L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      //   attribution: "&copy; OpenStreetMap contributors",
+      // }).addTo(map);
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          attribution:
+            "Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+        },
+      ).addTo(map);
+
+      // Define your custom animated green icon
+      const customIcon = L.divIcon({
+        className: "custom-pin",
+        html: `<div class="pin-dot"></div><div class="pin-pulse"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8], // centers the dot on the coordinate
+        popupAnchor: [0, -10], // opens the tooltip just above the dot
+      });
+
+      // Pin 1: Sierra Madre [Latitude, Longitude]
+      L.marker([16.4, 121.9], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>Sierra Madre Range</h4><p><strong>Threat:</strong> Deforestation & Illegal Logging</p><p>Destruction of massive forest territories required by apex predators like the Philippine Eagle to hunt and breed.</p>`,
+        );
+
+      // Pin 2: LPPCHEA (Manila Bay)
+      L.marker([14.49, 120.98], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>LPPCHEA (Manila Bay)</h4><p><strong>Threat:</strong> Land Reclamation & Urban Sprawl</p><p>Devastation of coastal greenbelts that protect against storm surges, displacing thousands of migratory birds.</p>`,
+        );
+
+      // Pin 3: Verde Island Passage
+      L.marker([13.55, 120.9], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>Verde Island Passage</h4><p><strong>Threat:</strong> LNG Facilities & Oil Spills</p><p>Marine corridor housing 60% of known shore fish species, severely threatened by industrial pollution and facility construction.</p>`,
+        );
+
+      // Pin 4: Tubbataha Reefs Natural Park (Sulu Sea)
+      L.marker([8.88, 119.88], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>Tubbataha Reefs</h4><p><strong>Threat:</strong> Climate Change & Illegal Fishing</p><p>Rising ocean temperatures cause severe coral bleaching, while unregulated fishing threatens this highly sensitive UNESCO marine sanctuary.</p>`,
+        );
+
+      // Pin 5: Palawan Biosphere Reserve
+      L.marker([9.8, 118.7], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>Palawan Biosphere</h4><p><strong>Threat:</strong> Wildlife Trade & Deforestation</p><p>Often called the country's last ecological frontier, this reserve faces massive pressure from illegal logging, mining, and unregulated tourism.</p>`,
+        );
+
+      // Pin 6: Mount Apo Natural Park (Mindanao)
+      L.marker([6.98, 125.27], { icon: customIcon })
+        .addTo(map)
+        .bindPopup(
+          `<h4>Mount Apo Natural Park</h4><p><strong>Threat:</strong> Land Conversion & Trekking Impact</p><p>The highest peak in the Philippines is heavily threatened by agricultural expansion, forest fires, and improper waste disposal from unregulated trekkers.</p>`,
+        );
+      // Multi-level Quiz Data based on the Research Paper
+      // Multi-level Quiz Data based on the Research Paper & Site Data
+      const quizSets = [
+        // SET 1: Basic Threat Recognition (3 Questions)
+        [
+          {
+            q: "Which marine corridor in the Philippines was recently threatened by a major oil spill and LNG facility construction?",
+            options: ["Manila Bay", "Verde Island Passage", "Lingayen Gulf"],
+            answer: 1,
+            explanation:
+              "The Verde Island Passage (VIP) is currently threatened by the MT Princess Empress oil spill and LNG import facilities.",
+          },
+          {
+            q: "What is a major, ongoing threat to the LPPCHEA wetlands in Metro Manila?",
+            options: [
+              "Massive land reclamation projects",
+              "Volcanic eruptions",
+              "Legal logging",
+            ],
+            answer: 0,
+            explanation:
+              "Land reclamation projects in Manila Bay constantly threaten to destroy the coastal greenbelts of LPPCHEA, which protect the city from storm surges.",
+          },
+          {
+            q: "What is driving the severe bleaching and population collapse in our Local Reef Systems?",
+            options: [
+              "Regulated eco-tourism",
+              "Unregulated fishing and plastic pollution",
+              "Mangrove planting",
+            ],
+            answer: 1,
+            explanation:
+              "Unregulated fishing, plastic pollution, and rising ocean temperatures are the primary threats destroying the foundation of our coastal economy.",
+          },
+        ],
+
+        // SET 2: Biodiversity Facts & Deep Dive (4 Questions)
+        [
+          {
+            q: "The Philippines is internationally recognized as one of the world’s 17 what?",
+            options: [
+              "Largest land masses",
+              "Megadiverse countries",
+              "Desert ecosystems",
+            ],
+            answer: 1,
+            explanation:
+              "The Philippines is recognized globally as one of the 17 megadiverse countries, harboring over 52,000 recorded species with a 60% endemism rate.",
+          },
+          {
+            q: "Based on the site's data, which group of native Philippine species has the highest percentage (48%) currently facing extinction?",
+            options: ["Mammals", "Amphibians", "Birds"],
+            answer: 1,
+            explanation:
+              "According to regional IUCN assessments, 48% of our endemic amphibians are currently facing extinction risks.",
+          },
+          {
+            q: "According to the primary local threat profile, what accounts for the largest share (53%) of the danger to our biodiversity?",
+            options: [
+              "Habitat Loss & Infrastructure",
+              "Poaching & Overfishing",
+              "Climate Change & Pollution",
+            ],
+            answer: 0,
+            explanation:
+              "While poaching and pollution are severe, Habitat Loss and Infrastructure development make up the massive 53% majority of threats.",
+          },
+          {
+            q: "The Sierra Madre mountain range is the primary habitat required by which apex predator to hunt and breed?",
+            options: ["Tamaraw", "Philippine Tarsier", "Philippine Eagle"],
+            answer: 2,
+            explanation:
+              "Rampant deforestation in the Sierra Madre destroys the massive forest territories required by the critically endangered Philippine Eagle.",
+          },
+        ],
+
+        // SET 3: The Action Plan (Greenstep) (3 Questions)
+        [
+          {
+            q: "What is Phase 1 (the first step) to reducing your environmental impact using the Greenstep planner?",
+            options: [
+              "Advocate and Report",
+              "Audit Your Footprint",
+              "Plant a tree",
+            ],
+            answer: 1,
+            explanation:
+              "The first step is auditing your footprint by measuring your weekly plastic use, energy consumption, and dietary choices.",
+          },
+          {
+            q: "Which of the following actions is labeled as a 'Critical' step in the action plan?",
+            options: [
+              "Supporting Sustainable Local Trade",
+              "Adopting 'Leave No Trace' routes",
+              "Unplugging unused appliances",
+            ],
+            answer: 0,
+            explanation:
+              "Shifting purchasing power to support local, sustainable farmers and avoiding products linked to deforestation is vital to starving destructive industries.",
+          },
+          {
+            q: "If you encounter an environmental hazard like illegal dumping or distressed wildlife, what does Greenstep advise you to do?",
+            options: [
+              "Ignore it",
+              "Post it on social media only",
+              "Advocate and report to local authorities (DENR)",
+            ],
+            answer: 2,
+            explanation:
+              "Becoming a citizen scientist and using digital tools to officially report hazards to the DENR helps convert passive awareness into real community action.",
+          },
+        ],
+      ];
+
+      let currentSetIndex = 0;
+      let currentQuestionIndex = 0;
+      let score = 0;
+      let answered = false;
+
+      function renderQuestion() {
+        const currentSet = quizSets[currentSetIndex];
+        const q = currentSet[currentQuestionIndex];
+
+        document.getElementById("quizCounter").textContent =
+          `Level ${currentSetIndex + 1} — Question ${currentQuestionIndex + 1} of ${currentSet.length}`;
+        document.getElementById("quizProgressFill").style.width =
+          `${(currentQuestionIndex / currentSet.length) * 100}%`;
+        document.getElementById("quizQuestion").textContent = q.q;
+
+        const fb = document.getElementById("quizFeedback");
+        fb.innerHTML = "";
+        fb.className = "quiz-feedback";
+        document.getElementById("quizNext").style.display = "none";
+        answered = false;
+
+        const opts = document.getElementById("quizOptions");
+        opts.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-option";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => selectAnswer(i, q));
+          opts.appendChild(btn);
+        });
+      }
+
+      function selectAnswer(idx, q) {
+        if (answered) return;
+        answered = true;
+
+        const opts = document.querySelectorAll(".quiz-option");
+        opts.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add("correct");
+          else if (i === idx) b.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("quizFeedback");
+        if (idx === q.answer) {
+          score++;
+          fb.innerHTML = `✅ Correct! ${q.explanation}`;
+          fb.classList.add("feedback-correct");
+        } else {
+          fb.innerHTML = `❌ Not quite. ${q.explanation}`;
+          fb.classList.add("feedback-wrong");
+        }
+
+        const nextBtn = document.getElementById("quizNext");
+        nextBtn.style.display = "inline-block";
+
+        const currentSet = quizSets[currentSetIndex];
+        if (currentQuestionIndex === currentSet.length - 1) {
+          if (currentSetIndex === quizSets.length - 1) {
+            nextBtn.textContent = "See Final Results →";
+          } else {
+            nextBtn.textContent = "Move to Next Level →";
+          }
+        } else {
+          nextBtn.textContent = "Next Question →";
+        }
+      }
+
+      document.getElementById("quizNext").addEventListener("click", () => {
+        const currentSet = quizSets[currentSetIndex];
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < currentSet.length) {
+          renderQuestion();
+        } else {
+          // End of current set
+          if (currentSetIndex < quizSets.length - 1) {
+            // Move to next set
+            currentSetIndex++;
+            currentQuestionIndex = 0;
+            renderQuestion();
+          } else {
+            // End of entire quiz
+            document.getElementById("quizProgressFill").style.width = "100%";
+            document.getElementById("quizCounter").textContent =
+              "Quiz Complete";
+            document.getElementById("quizQuestion").textContent = "";
+            document.getElementById("quizOptions").innerHTML = "";
+            document.getElementById("quizFeedback").innerHTML = "";
+            document.getElementById("quizNext").style.display = "none";
+
+            const totalQuestions = quizSets.flat().length;
+            const res = document.getElementById("quizResult");
+            res.style.display = "block";
+            const pct = Math.round((score / totalQuestions) * 100);
+
+            let msg =
+              pct === 100
+                ? "🌟 Master Ecologist! You're ready to start planning!"
+                : pct >= 75
+                  ? "🌿 Great job! You know your Philippine biodiversity."
+                  : "🌍 Keep learning! Review the Impact Zones data and try again.";
+
+            res.innerHTML = `
+        <div class="result-score">${score}/${totalQuestions}</div>
+        <div class="result-pct">${pct}%</div>
+        <p class="result-msg">${msg}</p>
+        <button class="btn btn-primary" onclick="restartQuiz()">Restart Eco-Check</button>
+      `;
+          }
+        }
+      });
+
+      function restartQuiz() {
+        currentSetIndex = 0;
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("quizResult").style.display = "none";
+        renderQuestion();
+      }
+
+      // Initialize first question
+      renderQuestion();
+    </script>
+  </body>
+</html>
